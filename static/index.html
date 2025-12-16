@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Weather</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Search -->
+        <div class="glass-card search-box">
+            <input type="text" id="cityInput" placeholder="Enter city name...">
+            <button onclick="getWeather()">Search</button>
+            <button onclick="addFavorite()" title="Add to Favorites"><i class="fas fa-star"></i></button>
+        </div>
+
+        <!-- Favorites -->
+        <div class="glass-card" id="favoritesSection" style="display:none;">
+            <h3>Favorites</h3>
+            <div class="favorites-list" id="favoritesList"></div>
+        </div>
+
+        <!-- Current Weather -->
+        <div class="glass-card weather-card" id="weatherDisplay" style="display:none;">
+            <div class="weather-header">
+                <h2 id="cityName">City Name</h2>
+                <h1 id="temperature">--°C</h1>
+                <p id="condition">Condition</p>
+                <div id="alerts" class="alerts-section"></div>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail-item">
+                    <i class="fas fa-tint"></i>
+                    <h3 id="humidity">--%</h3>
+                    <span>Humidity</span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-wind"></i>
+                    <h3 id="windSpeed">-- km/h</h3>
+                    <span>Wind</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forecast -->
+        <div class="glass-card" id="forecastDisplay" style="display:none;">
+            <h3>7-Day Forecast</h3>
+            <div class="forecast-scroll" id="forecastScroll"></div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
